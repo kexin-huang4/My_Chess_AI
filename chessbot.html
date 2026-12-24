@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Chess AI</title>
+  <link rel="stylesheet" href="./chessappearance.css">
+</head>
+<body>
+<div class="page-shell">
+  <header class="masthead">
+    <a class="brand" href="./chessbot.html" aria-label="My Chess AI home">
+      <span class="brand-mark">♜</span>
+      <span><span class="brand-name">My Chess AI</span><span class="brand-subtitle">A place for thoughtful play</span></span>
+    </a>
+    <button id="back-to-menu" class="btn btn-secondary back-menu" type="button" hidden>← Back to game modes</button>
+  </header>
+
+  <main id="welcome-screen" class="welcome-screen">
+    <section class="welcome-hero">
+      <p class="eyebrow">WELCOME TO THE CLUB</p>
+      <h1>How would you like to play?</h1>
+      <p class="intro">Choose your opponent. Your next move starts here.</p>
+      <label class="select-label welcome-name-label" for="welcome-name">Your player name</label>
+      <input id="welcome-name" class="online-input welcome-name" type="text" maxlength="18" autocomplete="nickname" placeholder="Enter a name (optional)">
+    </section>
+
+    <section class="mode-grid" aria-label="Choose a chess game mode">
+      <button class="mode-card" type="button" data-mode="online" data-online-action="room">
+        <span class="mode-icon">♙ ♟</span><span class="mode-kicker">ONLINE · PRIVATE</span>
+        <strong>Play in a room</strong><span>Create a private room or join a friend with a code.</span>
+      </button>
+      <button class="mode-card" type="button" data-mode="online" data-online-action="random">
+        <span class="mode-icon">♟</span><span class="mode-kicker">ONLINE · MATCHMAKING</span>
+        <strong>Find a random player</strong><span>Be matched with another person who is ready to play.</span>
+      </button>
+      <button class="mode-card" type="button" data-mode="local">
+        <span class="mode-icon">♔ ♚</span><span class="mode-kicker">LOCAL · TWO PLAYERS</span>
+        <strong>Play in person</strong><span>Share one device. White and Black take turns on the same board.</span>
+      </button>
+      <button class="mode-card" type="button" data-mode="computer">
+        <span class="mode-icon">♜</span><span class="mode-kicker">SINGLE PLAYER</span>
+        <strong>Play against the computer</strong><span>Choose a difficulty and challenge the chess engine.</span>
+      </button>
+    </section>
+    <p class="welcome-footnote">No account needed for guest play. Online games require the multiplayer server to be running.</p>
+  </main>
+
+  <main id="game-screen" class="layout" hidden>
+    <section class="play-area">
+      <div class="section-heading">
+        <div><p class="eyebrow" id="mode-name">PLAYING THE COMPUTER</p><h1>Make your move.</h1><p class="intro">Take your time. Every move tells a story.</p></div>
+        <div class="turn-seal">♔</div>
+      </div>
+      <div class="board-surround">
+        <div class="board-topline"><div id="black-board-label" class="board-player-label"><span id="black-player-label">BLACK · COMPUTER</span><strong id="black-clock">00:00</strong></div></div>
+        <div id="board" class="chessboard" role="grid" aria-label="Chessboard"></div>
+        <div class="board-bottomline"><div id="white-board-label" class="board-player-label"><span id="white-player-label">WHITE · YOU</span><strong id="white-clock">00:00</strong></div></div>
+      </div>
+      <div class="board-note"><span class="note-dot"></span><span id="board-hint">Select a piece to begin.</span></div>
+    </section>
+
+    <aside class="club-panel">
+      <section class="panel status-panel">
+        <div class="panel-title-row"><h2>Game status</h2><span class="live-mark">● LIVE GAME</span></div>
+        <div class="player-card"><span class="player-piece" id="opponent-piece">♚</span><div><span class="player-label" id="opponent-label">YOUR OPPONENT</span><strong id="opponent-name">Computer · Black</strong></div><span class="player-state" id="computer-state">Waiting</span></div>
+        <div class="player-card"><span class="player-piece" id="you-piece">♔</span><div><span class="player-label" id="you-label">YOU ARE PLAYING</span><strong id="you-name">You · White</strong></div><span class="player-state" id="human-state">Your turn</span></div>
+        <div class="status-message"><span class="status-lamp" id="status-lamp"></span><strong id="status">Your turn — White</strong></div>
+        <p class="status-detail" id="status-detail">Choose a piece to begin.</p>
+      </section>
+
+      <section id="online-panel" class="panel online-panel" hidden>
+        <div class="panel-heading"><span class="small-cap">MULTIPLAYER</span><h2 id="online-panel-title">Play in a private room</h2></div>
+        <label class="select-label" for="online-name">Guest username</label>
+        <input id="online-name" class="online-input" type="text" maxlength="18" autocomplete="nickname" placeholder="Enter a username">
+        <div id="random-match-controls" hidden>
+          <p class="online-help">We’ll pair you with another player who is searching at the same time.</p>
+          <button id="find-match" class="btn btn-primary online-main-button" type="button">Find a random player</button>
+        </div>
+        <div id="private-room-controls">
+          <button id="create-private-room" class="btn btn-primary online-main-button" type="button">Create a private room</button>
+          <label class="select-label" for="room-code-input">Join with a room code</label>
+          <div class="online-join-row"><input id="room-code-input" class="online-input" type="text" maxlength="6" autocomplete="off" placeholder="6-character code"><button id="join-private-room" class="btn btn-secondary" type="button">Join</button></div>
+        </div>
+        <div id="online-room-details" class="online-room-details" hidden><span class="small-cap">PRIVATE ROOM CODE</span><div class="room-code-row"><strong id="room-code-display">------</strong><button id="copy-room-code" class="btn btn-secondary" type="button">Copy</button></div></div>
+        <p id="online-status" class="online-status" aria-live="polite">Create a private room or join with a code.</p>
+        <button id="leave-online" class="btn btn-secondary online-main-button" type="button" hidden>Cancel / leave online game</button>
+      </section>
+
+      <section class="panel settings-panel">
+        <div class="panel-heading"><span class="small-cap">SETTINGS</span><h2>Game settings</h2></div>
+        <label class="select-label" for="difficulty">Opponent strength</label>
+        <select id="difficulty" class="wood-select"><option value="1">Beginner · Relaxed</option><option value="2">Club player · Balanced</option><option value="3">Expert · Challenging</option><option value="4" selected>Master · Very challenging</option></select>
+        <div class="button-row"><button id="new-game" class="btn btn-primary" type="button">↻ New game</button><button id="undo" class="btn btn-secondary" type="button" disabled>↶ Undo</button></div>
+        <p class="engine-note ready" id="engine-note"><span class="engine-dot"></span>Computer opponent ready</p>
+      </section>
+
+      <section class="panel history-panel"><div class="history-heading"><div><span class="small-cap">GAME RECORD</span><h2>Move history</h2></div><span class="move-count" id="move-count">0 MOVES</span></div><div id="history" class="history-list"><p class="empty-history">Your moves will appear here.</p></div></section>
+    </aside>
+  </main>
+
+  <footer class="site-footer">MY CHESS AI <span>•</span> THINK WELL. PLAY BEAUTIFULLY.</footer>
+</div>
+
+<div id="match-found-notice" class="match-found-notice" role="status" aria-live="assertive" hidden></div>
+
+<div id="game-result-modal" class="result-backdrop" role="dialog" aria-modal="true" aria-labelledby="result-title" hidden>
+  <section class="result-card"><span class="result-piece">♔</span><p class="eyebrow">GAME COMPLETE</p><h2 id="result-title">You win!</h2><p id="result-detail" class="result-detail">Checkmate.</p><div class="result-actions"><button id="result-again" class="btn btn-primary" type="button">Play again</button><button id="result-close" class="btn btn-secondary" type="button">Close</button></div></section>
+</div>
+<script type="module" src="./chessbot.js"></script>
+</body>
+</html>
